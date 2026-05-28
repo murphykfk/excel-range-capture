@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Excel 区域截图</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="tool">
+        <div class="tool__header">
+          <div>
+            <h1>Excel 区域截图</h1>
+            <p>上传工作簿，输入范围，生成 PNG 长图。</p>
+          </div>
+          <span class="badge">Server Render</span>
+        </div>
+
+        <form class="form" action="{{ url_for('capture') }}" method="post" enctype="multipart/form-data">
+          <label class="field">
+            <span>Excel 文件</span>
+            <input type="file" name="workbook" accept=".xlsx,.xlsm" required>
+          </label>
+
+          <label class="field">
+            <span>单元格范围</span>
+            <input type="text" name="range_ref" value="Sheet2!A1:D52" placeholder="Sheet2!A1:D52" required>
+          </label>
+
+          <div class="controls">
+            <label class="field field--compact">
+              <span>清晰度</span>
+              <select name="scale">
+                <option value="2">2x</option>
+                <option value="3">3x</option>
+                <option value="4" selected>4x</option>
+                <option value="5">5x</option>
+              </select>
+            </label>
+
+            <label class="toggle">
+              <input type="checkbox" name="show_gridlines">
+              <span>补充浅色网格线</span>
+            </label>
+
+            <button type="submit">生成长图</button>
+          </div>
+        </form>
+
+        {% if error %}
+          <div class="message message--error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+          <div class="result">
+            <div class="result__bar">
+              <div>
+                <strong>{{ result.range_ref }}</strong>
+                <span>{{ result.width }} x {{ result.height }} px</span>
+              </div>
+              <a href="{{ result.download_url }}" download>下载 PNG</a>
+            </div>
+            <img src="{{ result.image_url }}" alt="Excel 区域截图">
+          </div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
