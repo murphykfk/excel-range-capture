@@ -88,6 +88,12 @@ p {
   font-weight: 700;
 }
 
+.field__help {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 input[type="file"],
 input[type="text"],
 select {

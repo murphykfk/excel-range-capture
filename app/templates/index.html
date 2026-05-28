@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Excel 区域截图</title>
+    <title>Excel 表格区域截图工具</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   </head>
   <body>
@@ -11,8 +11,8 @@
       <section class="tool">
         <div class="tool__header">
           <div>
-            <h1>Excel 区域截图</h1>
-            <p>上传工作簿，输入范围，生成 PNG 长图。</p>
+            <h1>Excel 表格区域截图工具</h1>
+            <p>上传工作簿，输入工作表内的左上角和右下角单元格，生成 PNG 长图。</p>
           </div>
           <span class="badge">Server Render</span>
         </div>
@@ -26,6 +26,7 @@
           <label class="field">
             <span>单元格范围</span>
             <input type="text" name="range_ref" value="Sheet2!A1:D52" placeholder="Sheet2!A1:D52" required>
+            <small class="field__help">格式：工作表名!左上角单元格:右下角单元格，例如 Sheet2!A1:D52。</small>
           </label>
 
           <div class="controls">

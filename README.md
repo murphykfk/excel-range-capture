@@ -1,8 +1,10 @@
-# Excel Range Capture
+# Excel Range Capture（Excel 表格区域截图工具）
 
-Excel Range Capture 是一个本地/自托管的 Excel 区域截图工具。上传 `.xlsx` 或 `.xlsm` 文件，输入 `Sheet2!A1:D52` 这类标准范围，即可生成高清 PNG 长图。
+Excel Range Capture，中文名“Excel 表格区域截图工具”，是一个本地/自托管的 Excel 截图工具。上传 `.xlsx` 或 `.xlsm` 文件，输入 `Sheet2!A1:D52` 这类标准范围，即可生成高清 PNG 长图。
 
 它不依赖 Microsoft Excel、LibreOffice、AI 或 OCR，而是直接读取工作簿中的单元格值和样式进行服务端渲染。
+
+关键词：Excel 截图、表格截图、Excel 转图片、单元格区域截图、工作表截图、xlsx 截图、xlsm 截图。
 
 ## 功能
 
@@ -13,6 +15,24 @@ Excel Range Capture 是一个本地/自托管的 Excel 区域截图工具。上�
 - 支持 1x 到 5x 清晰度倍率
 - 上传的原始工作簿会在渲染后删除
 - 生成的 PNG 会保存在本地 `instance/outputs/`，默认按 24 小时清理
+
+## 截图范围怎么填
+
+范围格式是：
+
+```text
+工作表名!左上角单元格:右下角单元格
+```
+
+例如 `Sheet2!A1:D52` 表示在 `Sheet2` 这个工作表中，从左上角单元格 `A1` 到右下角单元格 `D52` 之间形成一个矩形区域，工具会截图这个矩形区域。
+
+如果工作表名里有空格或特殊字符，请用单引号包起来：
+
+```text
+'销售 数据'!B2:H30
+```
+
+也可以只输入一个单元格，例如 `Sheet1!C3`，此时只截取这个单元格。
 
 ## 安装运行
 
@@ -38,7 +58,7 @@ PORT=5180 python server.py
 ## 测试
 
 ```bash
-python -m unittest discover
+python -m unittest discover -s tests
 ```
 
 ## 生产部署
